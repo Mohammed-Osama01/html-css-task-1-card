@@ -1,0 +1,383 @@
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: linear-gradient(145deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        padding: 20px;
+    }
+
+    .card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        max-width: 400px;
+        width: 100%;
+        padding: 2.5rem 2rem;
+        border-radius: 30px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        text-align: center;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        animation: fadeInUp 0.8s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-15px) scale(1.02);
+        box-shadow: 0 35px 60px -15px rgba(0, 0, 0, 0.4);
+        background: white;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .card img {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid white;
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        margin-bottom: 20px;
+        transition: all 0.4s ease;
+        animation: pulseBorder 2s infinite;
+    }
+
+    @keyframes pulseBorder {
+        0% {
+            box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.4);
+        }
+
+        70% {
+            box-shadow: 0 0 0 15px rgba(102, 126, 234, 0);
+        }
+
+        100% {
+            box-shadow: 0 0 0 0 rgba(102, 126, 234, 0);
+        }
+    }
+
+    .card:hover img {
+        transform: rotate(5deg) scale(1.05);
+        border-color: #667eea;
+    }
+
+    .name-card {
+        font-size: 1.5rem;
+        color: #2d3748;
+        margin-bottom: 8px;
+        font-weight: 700;
+        position: relative;
+        display: inline-block;
+    }
+
+    .name-card::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #667eea, #764ba2);
+        transition: width 0.4s ease;
+    }
+
+    .card:hover .name-card::after {
+        width: 80%;
+    }
+
+    .work {
+        font-size: 1.2rem;
+        color: #667eea;
+        margin-bottom: 15px;
+        font-weight: 500;
+        letter-spacing: 1px;
+        animation: colorChange 4s infinite;
+    }
+
+    @keyframes colorChange {
+        0% {
+            color: #667eea;
+        }
+
+        50% {
+            color: #764ba2;
+        }
+
+        100% {
+            color: #667eea;
+        }
+    }
+
+    .wasf {
+        font-size: 1rem;
+        color: #4a5568;
+        line-height: 1.6;
+        margin-bottom: 25px;
+        padding: 15px;
+        background: #f7fafc;
+        border-radius: 15px;
+        border-left: 4px solid #667eea;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .card:hover .wasf {
+        background: #edf2f7;
+        transform: scale(1.02);
+        border-left-width: 6px;
+    }
+
+    .social-icon {
+        margin-top: 20px;
+    }
+
+    .row {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .social-icon a {
+        display: inline-block;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+    .social-icon a:hover {
+        transform: translateY(-8px) scale(1.1);
+    }
+
+    .social-icon svg {
+        width: 44px;
+        height: 44px;
+        transition: all 0.3s ease;
+        filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.1));
+    }
+
+    /* تلوين الأيقونات عند الهوفر حسب كل منصة */
+    .social-icon a:hover svg rect {
+        fill-opacity: 1;
+    }
+
+    /* X (Twitter) */
+    .social-icon a:nth-child(1):hover svg rect {
+        fill: #000000;
+    }
+
+    /* LinkedIn */
+    .social-icon a:nth-child(2):hover svg rect {
+        fill: #0077b5;
+    }
+
+    /* Instagram */
+    .social-icon a:nth-child(3):hover svg rect {
+        fill: #e4405f;
+    }
+
+    /* GitHub */
+    .social-icon a:nth-child(4):hover svg rect {
+        fill: #333;
+    }
+
+    /* Facebook */
+    .social-icon a:nth-child(5):hover svg rect {
+        fill: #1877f2;
+    }
+
+    .social-icon a:hover svg path {
+        fill: white;
+    }
+
+    /* Responsive Design */
+    @media screen and (max-width: 768px) {
+        .card {
+            max-width: 350px;
+            padding: 2rem 1.5rem;
+        }
+
+        .card img {
+            width: 120px;
+            height: 120px;
+        }
+
+        .name-card {
+            font-size: 1.8rem;
+        }
+
+        .work {
+            font-size: 1.1rem;
+        }
+
+        .wasf {
+            font-size: 0.95rem;
+            padding: 12px;
+        }
+
+        .social-icon svg {
+            width: 38px;
+            height: 38px;
+        }
+
+        .row {
+            gap: 10px;
+        }
+    }
+
+    @media screen and (max-width: 480px) {
+        body {
+            padding: 10px;
+        }
+
+        .card {
+            max-width: 300px;
+            padding: 1.5rem 1rem;
+            border-radius: 25px;
+        }
+
+        .card img {
+            width: 100px;
+            height: 100px;
+            border-width: 3px;
+        }
+
+        .name-card {
+            font-size: 1.5rem;
+        }
+
+        .work {
+            font-size: 1rem;
+            margin-bottom: 12px;
+        }
+
+        .wasf {
+            font-size: 0.9rem;
+            padding: 10px;
+            margin-bottom: 20px;
+        }
+
+        .row {
+            gap: 8px;
+        }
+
+        .social-icon svg {
+            width: 36px;
+            height: 36px;
+        }
+    }
+
+    @media screen and (max-width: 320px) {
+        .card {
+            max-width: 260px;
+            padding: 1.2rem 0.8rem;
+        }
+
+        .card img {
+            width: 80px;
+            height: 80px;
+        }
+
+        .name-card {
+            font-size: 1.3rem;
+        }
+
+        .work {
+            font-size: 0.9rem;
+        }
+
+        .wasf {
+            font-size: 0.85rem;
+            padding: 8px;
+        }
+
+        .row {
+            gap: 5px;
+        }
+
+        .social-icon svg {
+            width: 32px;
+            height: 32px;
+        }
+    }
+
+    /* تحسينات إضافية للهوفر على الشاشات التي تدعم اللمس */
+    @media (hover: hover) {
+        .social-icon a:hover {
+            transform: translateY(-8px) scale(1.1);
+        }
+    }
+
+    /* دعم الوضع الداكن */
+    @media (prefers-color-scheme: dark) {
+        body {
+            background: linear-gradient(145deg, #1a202c 0%, #2d3748 100%);
+        }
+
+        .card {
+            background: rgba(26, 32, 44, 0.95);
+        }
+
+        .name-card {
+            color: #f7fafc;
+        }
+
+        .wasf {
+            background: #2d3748;
+            color: #e2e8f0;
+            border-left-color: #667eea;
+        }
+
+        .card:hover .wasf {
+            background: #1e293b;
+        }
+    }
+
+    .eng {
+        font-size: 1.5rem;
+        font-weight: 500;
+        color: #64748b;
+        margin-right: 5px;
+    }
+
+    .last-name {
+        color: #667eea;
+        font-weight: 700;
+        position: relative;
+        display: inline-block;
+    }
+
+    .last-name::after {
+        content: '';
+        position: absolute;
+        bottom: -3px;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, #667eea, #764ba2);
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 0.4s ease;
+    }
+
+    .card:hover .last-name::after {
+        transform: scaleX(1);
+        transform-origin: left;
+    }
